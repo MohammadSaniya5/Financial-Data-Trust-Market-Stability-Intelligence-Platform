@@ -29,7 +29,7 @@ function App() {
       <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
         <div className="nav-container">
           <div className="nav-logo">
-            <span className="logo-icon">📊</span>
+            <span className="logo-icon">⬡</span>
             <span className="logo-text">CyFin</span>
           </div>
           <ul className="nav-menu">
@@ -51,7 +51,7 @@ function App() {
           <div className="hero-container">
             <div className="hero-content">
               <div className="hero-badge">
-                <span>🛡️</span>
+                <span>⛨</span>
                 Enterprise-Grade Security Platform
               </div>
               <h1 className="hero-title">
@@ -74,7 +74,7 @@ function App() {
               <HeroIllustration />
             </div>
           </div>
-          
+
           <div className="hero-stats">
             <div className="stat-item">
               <div className="stat-number">95%</div>
@@ -108,11 +108,11 @@ function App() {
           <div className="features-grid">
             <div className="feature-card">
               <div className="feature-icon-wrapper">
-                <div className="feature-icon">📡</div>
+                <div className="feature-icon">⚲</div>
               </div>
               <h3 className="feature-title">Real-Time Data Stream</h3>
               <p className="feature-description">
-                Continuous ingestion of market data from multiple sources with microsecond precision. 
+                Continuous ingestion of market data from multiple sources with microsecond precision.
                 Handles 390+ data points per symbol with zero latency.
               </p>
               <div className="feature-metrics">
@@ -124,11 +124,11 @@ function App() {
 
             <div className="feature-card">
               <div className="feature-icon-wrapper">
-                <div className="feature-icon">🤖</div>
+                <div className="feature-icon">⚙</div>
               </div>
               <h3 className="feature-title">AI Anomaly Detection</h3>
               <p className="feature-description">
-                Ensemble machine learning with Isolation Forest and Z-score analysis. 
+                Ensemble machine learning with Isolation Forest and Z-score analysis.
                 Detects price manipulation, spoofing, and data corruption in real-time.
               </p>
               <div className="feature-metrics">
@@ -140,11 +140,11 @@ function App() {
 
             <div className="feature-card">
               <div className="feature-icon-wrapper">
-                <div className="feature-icon">🛡️</div>
+                <div className="feature-icon">⛨</div>
               </div>
               <h3 className="feature-title">Trust Score Engine</h3>
               <p className="feature-description">
-                Dynamic 0-100 trust scoring system that evaluates data reliability. 
+                Dynamic 0-100 trust scoring system that evaluates data reliability.
                 Classifies threats as SAFE, CAUTION, or DANGEROUS with instant alerts.
               </p>
               <div className="feature-metrics">
@@ -156,11 +156,11 @@ function App() {
 
             <div className="feature-card">
               <div className="feature-icon-wrapper">
-                <div className="feature-icon">⚔️</div>
+                <div className="feature-icon">⚠</div>
               </div>
               <h3 className="feature-title">Attack Simulation</h3>
               <p className="feature-description">
-                Built-in cyber attack simulator for testing resilience. 
+                Built-in cyber attack simulator for testing resilience.
                 Simulates price manipulation, data injection, and feed corruption scenarios.
               </p>
               <div className="feature-metrics">
@@ -172,11 +172,11 @@ function App() {
 
             <div className="feature-card">
               <div className="feature-icon-wrapper">
-                <div className="feature-icon">🔒</div>
+                <div className="feature-icon">⊞</div>
               </div>
               <h3 className="feature-title">Trading Protection</h3>
               <p className="feature-description">
-                Automated circuit breaker that blocks trades during anomalies. 
+                Automated circuit breaker that blocks trades during anomalies.
                 Prevents execution of orders based on manipulated data.
               </p>
               <div className="feature-metrics">
@@ -188,11 +188,11 @@ function App() {
 
             <div className="feature-card">
               <div className="feature-icon-wrapper">
-                <div className="feature-icon">📊</div>
+                <div className="feature-icon">⬡</div>
               </div>
               <h3 className="feature-title">Market Stability Index</h3>
               <p className="feature-description">
-                Regulatory-grade MSI scoring (0-100) that aggregates trust, anomalies, and contagion risk. 
+                Regulatory-grade MSI scoring (0-100) that aggregates trust, anomalies, and contagion risk.
                 Provides systemic risk classification.
               </p>
               <div className="feature-metrics">
@@ -367,7 +367,7 @@ function App() {
           <div className="impact-grid">
             <div className="impact-card">
               <div className="impact-icon-wrapper">
-                <div className="impact-icon">💰</div>
+                <div className="impact-icon">◈</div>
               </div>
               <h3 className="impact-title">$5B-$50B Annual Savings</h3>
               <p className="impact-description">
@@ -382,7 +382,7 @@ function App() {
 
             <div className="impact-card">
               <div className="impact-icon-wrapper">
-                <div className="impact-icon">⚡</div>
+                <div className="impact-icon">⭜</div>
               </div>
               <h3 className="impact-title">Sub-Second Detection</h3>
               <p className="impact-description">
@@ -397,7 +397,7 @@ function App() {
 
             <div className="impact-card">
               <div className="impact-icon-wrapper">
-                <div className="impact-icon">🏛️</div>
+                <div className="impact-icon">⎈</div>
               </div>
               <h3 className="impact-title">Regulatory Compliance</h3>
               <p className="impact-description">
@@ -412,7 +412,7 @@ function App() {
 
             <div className="impact-card">
               <div className="impact-icon-wrapper">
-                <div className="impact-icon">🌐</div>
+                <div className="impact-icon">◎</div>
               </div>
               <h3 className="impact-title">Multi-Market Protection</h3>
               <p className="impact-description">
@@ -449,7 +449,7 @@ function App() {
           <div className="footer-content">
             <div className="footer-brand">
               <div className="footer-logo">
-                <span className="logo-icon">📊</span>
+                <span className="logo-icon">⬡</span>
                 <span className="logo-text">CyFin</span>
               </div>
               <p className="footer-tagline">

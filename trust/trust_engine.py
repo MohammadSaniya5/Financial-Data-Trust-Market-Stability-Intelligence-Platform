@@ -18,14 +18,13 @@ Design:
 from trust.trust_config import SAFE_THRESHOLD, CAUTION_THRESHOLD
 
 # Penalty per anomaly severity tier
-PENALTY_CATASTROPHIC = 60  # z > 15 (market manipulation or crash)
-PENALTY_CRITICAL  = 30   # z > 8  (extreme statistical outlier)
-PENALTY_SEVERE    = 20   # z > 5  (severe anomaly)
-PENALTY_MODERATE  = 10   # z > 3  (moderate anomaly)
+PENALTY_CRITICAL  = 60   # z > 8  (extreme statistical outlier)
+PENALTY_SEVERE    = 40   # z > 5  (severe anomaly)
+PENALTY_MODERATE  = 20   # z > 3  (moderate anomaly)
 
-# Recovery per clean (non-anomaly) tick
-# 10-point penalty takes ~20 clean ticks to recover — realistic
-RECOVERY_PER_CLEAN_TICK = 0.5
+# Recovery per clean (non-anomaly) tick - Reduced to make impact more persistent
+# 25-point penalty takes ~125 clean ticks to recover fully
+RECOVERY_PER_CLEAN_TICK = 0.2
 
 
 class TrustScoreEngine:
@@ -47,6 +46,7 @@ class TrustScoreEngine:
     def __init__(self):
         """Initialize trust score engine with maximum trust."""
         self.trust_score = 100.0
+        self.min_trust = 50.0
 
     def update_score(self, z_score: float) -> None:
         """
@@ -61,17 +61,19 @@ class TrustScoreEngine:
         Args:
             z_score: Z-score magnitude from anomaly detection.
         """
-        if z_score > 15:
-            self.trust_score -= PENALTY_CATASTROPHIC
-        elif z_score > 8:
+        if z_score > 8:
             self.trust_score -= PENALTY_CRITICAL
         elif z_score > 5:
             self.trust_score -= PENALTY_SEVERE
         elif z_score > 3:
             self.trust_score -= PENALTY_MODERATE
 
-        # Clamp to [0, 100]
-        self.trust_score = max(0.0, min(100.0, self.trust_score))
+        # Clamp to [50, 100] per requirements
+        self.trust_score = max(50.0, min(100.0, self.trust_score))
+        
+        # Track minimum trust reached
+        if self.trust_score < self.min_trust:
+            self.min_trust = self.trust_score
 
     def recover(self) -> None:
         """

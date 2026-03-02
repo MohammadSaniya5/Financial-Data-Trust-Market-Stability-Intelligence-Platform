@@ -28,17 +28,17 @@ class ProtectionEngine:
         Returns:
             Final decision (possibly BLOCKED)
         """
-        trust_level = tick["trust_level"]
+        trust_score = tick["trust_score"]
         
-        # Block trades when data is dangerous
-        if trust_level == BLOCK_THRESHOLD:
+        # Block trades when data is untrustworthy (trust < 50)
+        if trust_score < 50:
             if trade_decision in ["BUY", "SELL"]:
-                print("🛑 TRADE BLOCKED — DATA UNRELIABLE")
+                print(f"🛑 TRADE BLOCKED [{trust_score}] — DATA UNRELIABLE")
                 self.blocked_count += 1
                 return "BLOCKED"
         
-        # Warn on caution but allow trade
-        if trust_level == "CAUTION":
+        # Warn on caution but allow trade (50 <= trust < 80)
+        elif trust_score < 80:
             if trade_decision in ["BUY", "SELL"]:
                 print("⚠ CAUTION — TRADE ALLOWED WITH RISK")
         

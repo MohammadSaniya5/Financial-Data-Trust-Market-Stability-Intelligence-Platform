@@ -17,6 +17,7 @@ class AnomalyDetector:
         """Initialize anomaly detector with empty price window."""
         self.price_window = []
         self.z_threshold = z_threshold
+        self.cooldown = 0
     
     def process_tick(self, tick):
         """
@@ -34,6 +35,9 @@ class AnomalyDetector:
         z_score = 0
         
         # Only detect after collecting sufficient data
+        if self.cooldown > 0:
+            self.cooldown -= 1
+
         if len(self.price_window) >= min(3, WINDOW_SIZE):
             mean = np.mean(self.price_window)
             std = np.std(self.price_window)
@@ -41,12 +45,17 @@ class AnomalyDetector:
             if std > 0:
                 z_score = abs((price - mean) / std)
                 
-                if z_score > self.z_threshold:
+                if z_score > self.z_threshold and self.cooldown == 0:
                     anomaly = True
+                    self.cooldown = 2 # prevent double counting next tick as it returns back to normal
                     print("⚠ ANOMALY DETECTED | Z =", round(z_score, 2))
         
         # Update rolling window
-        self.price_window.append(price)
+        if not anomaly:
+            self.price_window.append(price)
+        else:
+            # Prevent the anomalous spike from skewing the rolling window
+            self.price_window.append(mean)
         
         if len(self.price_window) > WINDOW_SIZE:
             self.price_window.pop(0)

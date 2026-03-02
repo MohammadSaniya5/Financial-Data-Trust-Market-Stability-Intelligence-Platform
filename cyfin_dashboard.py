@@ -29,7 +29,7 @@ from resilience.stress_simulation_engine import StressSimulationEngine
 
 st.set_page_config(
     page_title="CyFin — Systemic Risk Intelligence",
-    page_icon="🏛️",
+    page_icon="⬡",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -462,7 +462,7 @@ def make_gauge(value):
 
 st.markdown("""
 <div class="app-header">
-    <div class="logo">🏛️</div>
+    <div class="logo">⬡</div>
     <div class="title-block">
         <h1>CyFin</h1>
         <div class="tagline">Systemic Risk Intelligence Platform &nbsp;·&nbsp; Real-Time Monitoring &nbsp;·&nbsp; Feed Integrity &nbsp;·&nbsp; Governance</div>
@@ -476,13 +476,13 @@ st.markdown("""
 # ══════════════════════════════════════════════════════════════════
 
 with st.sidebar:
-    st.markdown("### ⚙️ Settings")
+    st.markdown("### ⚙ Settings")
 
     # ── Demo Presets ───────────────────────────────────
-    st.markdown("##### 🎯 Demo Presets")
+    st.markdown("##### ⌖ Demo Presets")
     preset = st.selectbox(
         "Scenario",
-        ["Custom", "✅ Clean Market", "⚠️ Mild Stress", "🔥 Feed Corruption", "🚨 Full Crisis"],
+        ["Custom", "✓ Clean Market", "⚠ Mild Stress", "✕ Feed Corruption", "!! Full Crisis"],
         index=0,
         help="Pre-configured scenarios for jury demonstration"
     )
@@ -499,10 +499,10 @@ with st.sidebar:
     #              a stressed market where anomalies actually occur
     #              1.0 = real data unchanged; 3.0 = 3× amplified price swings
     PRESETS = {
-        "✅ Clean Market":    {"dev": 0.5,  "cor": 0.00, "ticks": 60, "delay": 0.0, "period": "1d", "interval": "1m",  "vol_f": 1.0},
-        "⚠️ Mild Stress":    {"dev": 3.0,  "cor": 0.05, "ticks": 60, "delay": 0.0, "period": "5d", "interval": "5m",  "vol_f": 2.0},
-        "🔥 Feed Corruption": {"dev": 8.0,  "cor": 0.20, "ticks": 60, "delay": 0.0, "period": "5d", "interval": "5m",  "vol_f": 3.0},
-        "🚨 Full Crisis":     {"dev": 10.0, "cor": 0.30, "ticks": 60, "delay": 0.0, "period": "5d", "interval": "15m", "vol_f": 5.0},
+        "✓ Clean Market":    {"dev": 0.5,  "cor": 0.00, "ticks": 60, "delay": 0.0, "period": "1d", "interval": "1m",  "vol_f": 1.0},
+        "⚠ Mild Stress":    {"dev": 3.0,  "cor": 0.05, "ticks": 60, "delay": 0.0, "period": "5d", "interval": "5m",  "vol_f": 2.0},
+        "✕ Feed Corruption": {"dev": 8.0,  "cor": 0.20, "ticks": 60, "delay": 0.0, "period": "5d", "interval": "5m",  "vol_f": 3.0},
+        "!! Full Crisis":     {"dev": 10.0, "cor": 0.30, "ticks": 60, "delay": 0.0, "period": "5d", "interval": "15m", "vol_f": 5.0},
     }
 
     st.markdown("---")
@@ -540,7 +540,7 @@ with st.sidebar:
 
     st.markdown("---")
     run_btn = st.button("▶  Start Monitoring", type="primary", use_container_width=True)
-    stress_btn = st.button("🔬  Stress Testing", use_container_width=True)
+    stress_btn = st.button("⬢  Stress Testing", use_container_width=True)
 
 
 # ══════════════════════════════════════════════════════════════════
@@ -557,7 +557,7 @@ for k, v in {"engine": None, "results": [], "stress_results": []}.items():
 # ══════════════════════════════════════════════════════════════════
 
 tab_live, tab_stress, tab_explain, tab_incidents = st.tabs([
-    "📊  Monitor", "🔬  Stress Lab", "🔍  Explainability", "📋  Incidents"
+    "⬡  Monitor", "⬢  Stress Lab", "⚲  Explainability", "▤  Incidents"
 ])
 
 
